@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ch546-usb-debug"
+version = "0.1.0"
+description = "Read-only MCP-first USB/HID debugging workbench for the CH546"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.10,<2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9", "pytest-asyncio>=0.24,<2"]
+
+[project.scripts]
+ch546-debug = "ch546_debug.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ch546_debug"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
